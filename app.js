@@ -1,9 +1,10 @@
 const select=q=>document.querySelector(q);
 const projects = [
-  ['CampusERP','campuserp','I designed dashboards for students, faculty and administrators in Figma. A shared design system keeps the library, exam and academic workflows consistent across seven roles.'],
-  ['Phylax','phylax','Phylax monitors network traffic in real time. It tracks suspicious IP addresses and uses firewall rules to block malicious activity and help protect servers from denial-of-service attacks.','https://github.com/sunilp2109/PHYLAX'],
-  ['SecuShare','secushare','A secure file sharing project that uses a blockchain ledger to record transfers. The goal is to help people verify the history of a file and spot unauthorized changes.'],
-  ['QR Canteen','qr-canteen','A digital ordering experience for campus canteens. Students start by scanning a QR code, then browse the menu and choose what to order from their phone.']
+  ["AgentShield","shield-check","A firewall for AI agents. It checks tool requests before they run and decides whether to allow them, block them or ask a person for approval.","https://github.com/sunilp2109/AgentShield"],
+  ["SecureDrop","file-lock","Share a file without creating an account. The browser encrypts it before upload, and the recipient gets a temporary link by email.","https://github.com/sunilp2109/SecureDrop"],
+  ["ThinkLitmus","chart-no-axes-combined","A prototype for private wealth planning that connects financial decisions with long-term life goals.","https://github.com/sunilp2109/ThinkLitmus"],
+  ["CampusERP","graduation-cap","I designed seven college dashboards in Figma. A shared design system keeps library, exam and academic workflows consistent across roles."],
+  ["QR Canteen","qr-code","Students scan a QR code to open the campus canteen menu, browse dishes and choose what to order on their phones."]
 ];
 const all = q => [...document.querySelectorAll(q)];
 const root=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,8 +74,8 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.b
 const hover=matchMedia('(hover:hover)').matches;
 projects.forEach(([name,key,text,url],i)=>{
   const btn=document.createElement('button');
-  const img='media/'+key+'-thumbnail.png';
-  btn.innerHTML=`<img src="${img}" alt=""><span>${name}</span>`;
+  const img = url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp':'qr-canteen')+'-thumbnail.png';
+  btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;

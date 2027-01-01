@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Arial,sans-serif">
+<defs><radialGradient id="glow" cx="75%" cy="50%" r="56%"><stop stop-color="#93c5ff" stop-opacity=".23"/><stop offset="1" stop-color="#93c5ff" stop-opacity="0"/></radialGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#93c5ff" opacity=".16"/></pattern></defs>
+<rect width="1200" height="675" fill="#0b1940"/><rect width="1200" height="675" fill="url(#dots)"/><rect width="1200" height="675" fill="url(#glow)"/>
+<g fill="none" stroke="#93c5ff" opacity=".19" transform="translate(887 337)"><circle r="220"/><circle r="268"/><circle r="320"/><circle r="380"/><circle r="448"/></g>
+<g transform="translate(82 194) scale(3.3)" stroke="#93c5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" fill="none">
+  <path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M9 17v-2a2 2 0 0 0-4 0v2" />
+  <rect width="8" height="5" x="3" y="17" rx="1" />
+</g>
+<text x="80" y="382" fill="#f5f9ff" font-family="Arial,sans-serif" font-size="82" letter-spacing="-3">SecureDrop</text>
+<text x="84" y="441" fill="#93c5ff" font-size="30">Private file sharing</text>
+<g transform="translate(644 156)">
+<rect width="430" height="106" rx="20" fill="#0b1940" stroke="#93c5ff" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#93c5ff"/><text x="58" y="61" fill="#f5f9ff" font-size="23">File encryption</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#93c5ff" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#93c5ff" font-size="19">In browser</text></g><g transform="translate(666 284)">
+<rect width="430" height="106" rx="20" fill="#0b1940" stroke="#93c5ff" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#93c5ff"/><text x="58" y="61" fill="#f5f9ff" font-size="23">Access link</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#93c5ff" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#93c5ff" font-size="19">Temporary</text></g><g transform="translate(688 412)">
+<rect width="430" height="106" rx="20" fill="#0b1940" stroke="#93c5ff" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#93c5ff"/><text x="58" y="61" fill="#f5f9ff" font-size="23">Recipient</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#93c5ff" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#93c5ff" font-size="19">Verified</text></g></svg>

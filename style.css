@@ -235,3 +235,7 @@ footer .headshot{width:62px;height:62px;border-radius:12px}
 
 .phone a:before{background-repeat:no-repeat}
 @media(max-width:380px){.chip.instagram{gap:2px;padding-right:4px;font-size:11px}.chip.instagram img{width:32px;height:32px;padding:7px}}
+
+.dark #tabs img{filter:invert(1)}
+@media(max-width:830px){#tabs button{padding-inline:8px}}
+@media(max-width:380px){#tabs button{padding-inline:2px}#tabs button[aria-pressed=true]{padding-inline:5px;gap:4px;font-size:13px}}

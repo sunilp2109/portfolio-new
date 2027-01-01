@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Arial,sans-serif">
+<defs><radialGradient id="glow" cx="75%" cy="50%" r="56%"><stop stop-color="#75f5bf" stop-opacity=".23"/><stop offset="1" stop-color="#75f5bf" stop-opacity="0"/></radialGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#75f5bf" opacity=".16"/></pattern></defs>
+<rect width="1200" height="675" fill="#071f1e"/><rect width="1200" height="675" fill="url(#dots)"/><rect width="1200" height="675" fill="url(#glow)"/>
+<g fill="none" stroke="#75f5bf" opacity=".19" transform="translate(887 337)"><circle r="220"/><circle r="268"/><circle r="320"/><circle r="380"/><circle r="448"/></g>
+<g transform="translate(82 194) scale(3.3)" stroke="#75f5bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" fill="none">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</g>
+<text x="80" y="382" fill="#effffb" font-family="Arial,sans-serif" font-size="82" letter-spacing="-3">AgentShield</text>
+<text x="84" y="441" fill="#75f5bf" font-size="30">AI agent security</text>
+<g transform="translate(644 156)">
+<rect width="430" height="106" rx="20" fill="#071f1e" stroke="#75f5bf" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#75f5bf"/><text x="58" y="61" fill="#effffb" font-size="23">Read document</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#75f5bf" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#75f5bf" font-size="19">Allow</text></g><g transform="translate(666 284)">
+<rect width="430" height="106" rx="20" fill="#071f1e" stroke="#75f5bf" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#75f5bf"/><text x="58" y="61" fill="#effffb" font-size="23">Send email</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#75f5bf" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#75f5bf" font-size="19">Ask</text></g><g transform="translate(688 412)">
+<rect width="430" height="106" rx="20" fill="#071f1e" stroke="#75f5bf" stroke-opacity=".45"/>
+<circle cx="34" cy="53" r="6" fill="#75f5bf"/><text x="58" y="61" fill="#effffb" font-size="23">Delete records</text>
+<rect x="275" y="31" width="134" height="44" rx="22" fill="#75f5bf" opacity=".13"/>
+<text x="342" y="60" text-anchor="middle" fill="#75f5bf" font-size="19">Block</text></g></svg>

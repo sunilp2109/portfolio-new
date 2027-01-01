@@ -234,3 +234,4 @@ footer .headshot{width:62px;height:62px;border-radius:12px}
 
 
 .phone a:before{background-repeat:no-repeat}
+@media(max-width:380px){.chip.instagram{gap:2px;padding-right:4px;font-size:11px}.chip.instagram img{width:32px;height:32px;padding:7px}}

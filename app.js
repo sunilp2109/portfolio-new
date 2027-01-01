@@ -1,0 +1,116 @@
+const select=q=>document.querySelector(q);
+const projects = [
+  ['CampusERP','campuserp','I designed dashboards for students, faculty and administrators in Figma. A shared design system keeps the library, exam and academic workflows consistent across seven roles.'],
+  ['Phylax','phylax','Phylax monitors network traffic in real time. It tracks suspicious IP addresses and uses firewall rules to block malicious activity and help protect servers from denial-of-service attacks.','https://github.com/sunilp2109/PHYLAX'],
+  ['SecuShare','secushare','A secure file sharing project that uses a blockchain ledger to record transfers. The goal is to help people verify the history of a file and spot unauthorized changes.'],
+  ['QR Canteen','qr-canteen','A digital ordering experience for campus canteens. Students start by scanning a QR code, then browse the menu and choose what to order from their phone.']
+];
+const all = q => [...document.querySelectorAll(q)];
+const root=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=select('#home'), intro=select('.intro'), tiles=all('.orbit>div');
+let turn=innerWidth<640?14:0, scroll=scrollY, previous=performance.now(), frame;
+function draw(now){
+  const dt=Math.min(Math.max(now-previous,0),64);
+  previous=now;
+  if(!still){
+    scroll+=(scrollY-scroll)*(1-Math.pow(.88,dt/16.7));
+    turn+=dt*.0035;
+  }
+  const width=hero.clientWidth, mobile=width<640;
+  const x=width/2, y=intro.offsetTop+intro.offsetHeight/2;
+  const a=tiles[0].offsetWidth/2, b=tiles[0].offsetHeight/2;
+  const rx=mobile?Math.max(250,width*.66):Math.min(600,Math.max(400,width*.45));
+  const ry=Math.max(mobile?200:220,Math.min(rx,y-(mobile?92+b:62)));
+  tiles.forEach((tile,i)=>{
+    const angle=(turn+(still?0:scroll*.16)+360*i/tiles.length+540)%360-180;
+    const rad=angle*Math.PI/180;
+    const left=x-a+rx*Math.sin(rad), top=y-b-ry*Math.cos(rad);
+    tile.style.transform=`translate3d(${left}px,${top}px,0) rotate(${angle*.28}deg)`;
+    tile.style.opacity=Math.min(1,Math.max(0,(150-Math.abs(angle))/35));
+    tile.style.visibility=Math.abs(angle)>149?'hidden':'visible';
+  });
+  if(!still) frame=requestAnimationFrame(draw);
+}
+new IntersectionObserver(([entry])=>{
+  cancelAnimationFrame(frame);
+  if(entry.isIntersecting) draw(performance.now());
+}).observe(hero);
+if(still) addEventListener('resize',()=>draw(0));
+const portrait=select('figure img');
+function position(){
+  root.classList.toggle('tight',scrollY>120);
+  const current=all('nav a').filter(a=>select(a.hash).getBoundingClientRect().top<innerHeight*.38).pop()||select('nav a');
+  if(!current.hasAttribute('aria-current')){
+    select('nav [aria-current]')?.removeAttribute('aria-current');
+    current.setAttribute('aria-current','location');
+  }
+  if(!still){
+    const box=portrait.parentElement.getBoundingClientRect();
+    portrait.style.setProperty('--shift',Math.max(-35,Math.min(0,22*((box.y+box.height/2)/innerHeight-.5)-16))+'px');
+  }
+}
+function size(){root.style.setProperty('--compact',select('nav').offsetWidth+120+'px')}
+addEventListener('scroll',position,{passive:true});
+addEventListener('resize',size);
+position();size();
+document.fonts.ready.then(()=>{size();if(still) draw(0)});
+all('.theme').forEach(btn=>btn.onclick=e=>{
+  const rect=btn.getBoundingClientRect();
+  root.style.setProperty('--point',(e.detail?e.clientX:rect.x+22)+'px '+(e.detail?e.clientY:rect.y+21)+'px');
+  const toggle=()=>{const dark=root.classList.toggle('dark');try{localStorage.theme=dark?'dark':'light'}catch{}};
+  if(still||!document.startViewTransition) toggle();else document.startViewTransition(toggle);
+});
+const reveal=new IntersectionObserver(entries=>{
+  entries.filter(e=>e.isIntersecting).forEach(({target},i)=>{
+    target.style.setProperty('--delay',i*90+'ms');
+    target.classList.add('in');reveal.unobserve(target);
+  });
+},{threshold:.06});
+all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.board,#contact .btn,footer').forEach(el=>{
+  if(!el.matches('.board')) el.classList.add('reveal');
+  reveal.observe(el);
+});
+const hover=matchMedia('(hover:hover)').matches;
+projects.forEach(([name,key,text,url],i)=>{
+  const btn=document.createElement('button');
+  const img='media/'+key+'-thumbnail.png';
+  btn.innerHTML=`<img src="${img}" alt=""><span>${name}</span>`;
+  btn.setAttribute('aria-label',name);
+  const choose=()=>{
+    if(btn.getAttribute('aria-pressed')==='true')return;
+    all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
+    const box=select('#project');
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div><img src="${img}" alt="${name}">`;
+    if(!still) box.firstChild.nextSibling.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360});
+  };
+  btn.onclick=choose;
+  if(hover)btn.onmouseenter=choose;
+  btn.onkeydown=e=>{
+    if(['ArrowRight','ArrowLeft'].includes(e.key)){
+      const next=all('#tabs button')[(i+(e.key==='ArrowRight'?1:-1)+projects.length)%projects.length];
+      next.focus();next.click();
+    }
+  };
+  select('#tabs').append(btn);
+});
+select('#tabs button').click();
+const folders=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('open',entry.isIntersecting)),{rootMargin:'-25% 0px'});
+all('.folder').forEach(f=>{
+  if(!hover)folders.observe(f);
+  f.onclick=()=>select(f.hash).open=true;
+});
+let timer;
+all('.grid article').forEach(card=>{
+  const [copy,share]=card.querySelectorAll('button'), url=card.querySelector('a').href;
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(url);
+      select('output').textContent='Link copied';
+      clearTimeout(timer);timer=setTimeout(()=>select('output').textContent='',1800);
+    }catch{prompt('Copy this link',url)}
+  };
+  share.onclick=async()=>{
+    if(!navigator.share)return copy.click();
+    try{await navigator.share({url})}catch(e){if(e.name!=='AbortError')copy.click()}
+  };
+});

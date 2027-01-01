@@ -239,3 +239,4 @@ footer .headshot{width:62px;height:62px;border-radius:12px}
 .dark #tabs img{filter:invert(1)}
 @media(max-width:830px){#tabs button{padding-inline:8px}}
 @media(max-width:380px){#tabs button{padding-inline:2px}#tabs button[aria-pressed=true]{padding-inline:5px;gap:4px;font-size:13px}}
+#project .project-links{display:flex;flex-direction:column;gap:8px;margin-left:auto}#project .project-links a{margin:0}@media(max-width:760px){#project .project-links{flex-direction:row;gap:20px}}

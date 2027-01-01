@@ -2,7 +2,7 @@ const select=q=>document.querySelector(q);
 const projects = [
   ["AgentShield","shield-check","A firewall for AI agents. It checks tool requests before they run and decides whether to allow them, block them or ask a person for approval.","https://github.com/sunilp2109/AgentShield"],
   ["SecureDrop","file-lock","Share a file without creating an account. The browser encrypts it before upload, and the recipient gets a temporary link by email.","https://github.com/sunilp2109/SecureDrop"],
-  ["ThinkLitmus","chart-no-axes-combined","A prototype for private wealth planning that connects financial decisions with long-term life goals.","https://github.com/sunilp2109/ThinkLitmus"],
+  ["ThinkLitmus","chart-no-axes-combined","A prototype for private wealth planning that connects financial decisions with long-term life goals.","https://github.com/sunilp2109/ThinkLitmus","https://thinklitmus-demo.netlify.app/"],
   ["CampusERP","graduation-cap","I designed seven college dashboards in Figma. A shared design system keeps library, exam and academic workflows consistent across roles."],
   ["QR Canteen","qr-code","Students scan a QR code to open the campus canteen menu, browse dishes and choose what to order on their phones."]
 ];
@@ -72,7 +72,7 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.b
   reveal.observe(el);
 });
 const hover=matchMedia('(hover:hover)').matches;
-projects.forEach(([name,key,text,url],i)=>{
+projects.forEach(([name,key,text,url,demo],i)=>{
   const btn=document.createElement('button');
   const img = url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp':'qr-canteen')+'-thumbnail.png';
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
@@ -81,7 +81,7 @@ projects.forEach(([name,key,text,url],i)=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div><img src="${img}" alt="${name}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name}">`;
     if(!still) box.firstChild.nextSibling.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360});
   };
   btn.onclick=choose;

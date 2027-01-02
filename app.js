@@ -74,14 +74,14 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.b
 const hover=matchMedia('(hover:hover)').matches;
 projects.forEach(([name,key,text,url,demo],i)=>{
   const btn=document.createElement('button');
-  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp-dashboard.png':'qr-canteen-thumbnail.png');
+  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp-campus.png':'qr-canteen-thumbnail.png');
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP dashboard concept showing student and staff counts, attendance and academic programs' : name}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP illustration of a university campus connected by graduation, library, timetable and exam icons' : name}">`;
     if(!still) box.firstChild.nextSibling.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360});
   };
   btn.onclick=choose;

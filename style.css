@@ -210,8 +210,6 @@ footer div>img{width:44px;height:44px}
 #reviews .board:not(.in) article{transform:translateX(calc((1 - var(--j))*90%)) scale(.85)}
 #reviews .board article{display:flex;flex-direction:column}
 #reviews .board p{flex:1;min-height:132px}
-#reviews .stars{color:#b86b00;margin-left:6px;font-size:13px;letter-spacing:1px}
-.dark #reviews .stars{color:#ffbb54}
 @media(max-width:760px){
 #reviews .board{grid-template-columns:1fr}
 #reviews .board:not(.in) article{transform:translateY(20px)}

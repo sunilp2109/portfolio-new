@@ -199,8 +199,8 @@ footer div>img{width:44px;height:44px}
 @media(max-width:370px){#about{grid-template-columns:38% 1fr;gap:28px 10px}.folder b{font-size:12px}}
 
 .inmark{width:21px;height:21px;flex:none}
-.chip .inmark{padding:8px}
-footer .inmark{width:18px;height:18px}
+.dark .inmark{filter:invert(1)}
+
 .chip .inmark{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent);padding:9px}
 footer .inmark{width:18px;height:18px}
 .post{display:block;text-align:left;border-bottom:1px solid var(--edge);padding:10px 0;font-size:14px;color:var(--mid)}

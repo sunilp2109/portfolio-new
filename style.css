@@ -86,7 +86,7 @@ figcaption{position:absolute;inset:auto 12px 12px;background:var(--card);padding
 #project h3{font-size:28px}
 #project p{margin:0;border-left:1px solid var(--edge);padding-left:24px}
 #project a{white-space:nowrap;margin-left:auto}
-#project>img{display:block;width:100%;border-radius:10px;aspect-ratio:auto 16/9}
+#project>img{display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:auto 16/9}
 .folders{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:920px;margin:72px auto 0}
 .folder{display:block;position:relative;aspect-ratio:1.45;width:92%;margin:auto auto 22px;border-radius:12px;perspective:900px;filter:drop-shadow(0 12px 17px #0001)}
 .folder:before{content:'';position:absolute;inset:8% 2% 0;background:#eee;border-radius:12px}

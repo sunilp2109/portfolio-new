@@ -6,7 +6,8 @@ const projects = [
     "text": "I built an interactive storefront where shoppers choose from six velvet prayer mat colours and preview their name in gold lettering in English or Arabic.",
     "url": "https://github.com/sunilp2109/Tawakkul-Boutique",
     "demo": "https://tawakkulboutique.vercel.app/",
-    "image": "tawakkul-live.png",
+    "image": "tawakkul-960.webp",
+    "widths": [480, 960, 1440, 1800],
     "alt": "Tawakkul Boutique storefront featuring a maroon velvet prayer mat with gold Arabic lettering"
   },
   {
@@ -115,16 +116,17 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.board,#contact 
   reveal.observe(el);
 });
 const hover=matchMedia('(hover:hover)').matches;
-projects.forEach(({name,key,text,url,demo,image,alt},i)=>{
+projects.forEach(({name,key,text,url,demo,image,widths,alt},i)=>{
   const btn=document.createElement('button');
   const img = 'media/'+image;
+  const responsive = widths ? `sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1064px) calc(100vw - 122px), 942px" srcset="${widths.map(w => 'media/tawakkul-'+w+'.webp '+w+'w').join(', ')}" width="1800" height="1013"` : '';
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${alt}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img loading="lazy" decoding="async" ${responsive} src="${img}" alt="${alt}">`;
     if (key === 'qr-code') {
       const link = box.querySelector('.project-links a');
       link.href = 'https://www.linkedin.com/feed/update/urn:li:activity:7421897171916103681/';

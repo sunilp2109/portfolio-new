@@ -67,7 +67,7 @@ const reveal=new IntersectionObserver(entries=>{
     target.classList.add('in');reveal.unobserve(target);
   });
 },{threshold:.06});
-all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.board,#contact .btn,footer').forEach(el=>{
+all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.board,#contact .btn,footer').forEach(el=>{
   if(!el.matches('.board')) el.classList.add('reveal');
   reveal.observe(el);
 });
@@ -105,20 +105,5 @@ select('#tabs button').click();
 const folders=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('open',entry.isIntersecting)),{rootMargin:'-25% 0px'});
 all('.folder').forEach(f=>{
   if(!hover)folders.observe(f);
-  f.onclick=()=>select(f.hash).open=true;
-});
-let timer;
-all('.grid article').forEach(card=>{
-  const [copy,share]=card.querySelectorAll('button'), url=card.querySelector('a').href;
-  copy.onclick=async()=>{
-    try{
-      await navigator.clipboard.writeText(url);
-      select('output').textContent='Link copied';
-      clearTimeout(timer);timer=setTimeout(()=>select('output').textContent='',1800);
-    }catch{prompt('Copy this link',url)}
-  };
-  share.onclick=async()=>{
-    if(!navigator.share)return copy.click();
-    try{await navigator.share({url})}catch(e){if(e.name!=='AbortError')copy.click()}
-  };
+  if(f.hash) f.onclick=()=>select(f.hash).open=true;
 });

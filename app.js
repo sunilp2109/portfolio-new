@@ -61,15 +61,19 @@ function draw(now){
     scroll+=(scrollY-scroll)*(1-Math.pow(.88,dt/16.7));
     turn+=dt*.0035;
   }
-  const width=hero.clientWidth, mobile=width<640;
+  const width=hero.clientWidth, mobile=width<=760;
   const x=width/2, y=intro.offsetTop+intro.offsetHeight/2;
   const a=tiles[0].offsetWidth/2, b=tiles[0].offsetHeight/2;
-  const rx=mobile?Math.max(250,width*.66):Math.min(600,Math.max(400,width*.45));
-  const ry=Math.max(mobile?200:220,Math.min(rx,y-(mobile?92+b:62)));
+  const rx=mobile?Math.max(230,width*.77):Math.min(600,Math.max(400,width*.45));
+  const ry=mobile?y-Math.max(86+b,intro.offsetTop*.55):Math.max(220,Math.min(rx,y-62));
   tiles.forEach((tile,i)=>{
     const angle=(turn+(still?0:scroll*.16)+360*i/tiles.length+540)%360-180;
     const rad=angle*Math.PI/180;
     const left=x-a+rx*Math.sin(rad), top=y-b-ry*Math.cos(rad);
+    if(mobile && (left < -3*a || left > width+a || !a)){
+      tile.style.visibility='hidden';
+      return;
+    }
     tile.style.transform=`translate3d(${left}px,${top}px,0) rotate(${angle*.28}deg)`;
     tile.style.opacity=Math.min(1,Math.max(0,(150-Math.abs(angle))/35));
     tile.style.visibility=Math.abs(angle)>149?'hidden':'visible';
@@ -82,7 +86,17 @@ new IntersectionObserver(([entry])=>{
 }).observe(hero);
 if(still) addEventListener('resize',()=>draw(0));
 const portrait=select('figure img');
+const phoneLayout=matchMedia('(max-width:760px)');
+let lastScroll=0;
 function position(){
+  const top=Math.max(0,scrollY);
+  if(!phoneLayout.matches || top<100 || top+innerHeight>=root.scrollHeight-8){
+    root.classList.remove('reading');
+    lastScroll=top;
+  }else if(Math.abs(top-lastScroll)>14){
+    root.classList.toggle('reading',top>lastScroll);
+    lastScroll=top;
+  }
   root.classList.toggle('tight',scrollY>120);
   const current=all('nav a').filter(a=>select(a.hash).getBoundingClientRect().top<innerHeight*.38).pop()||select('nav a');
   if(!current.hasAttribute('aria-current')){
@@ -96,7 +110,7 @@ function position(){
 }
 function size(){root.style.setProperty('--compact',select('nav').offsetWidth+120+'px')}
 addEventListener('scroll',position,{passive:true});
-addEventListener('resize',size);
+addEventListener('resize',()=>{size();position()});
 position();size();
 document.fonts.ready.then(()=>{size();if(still) draw(0)});
 all('.theme').forEach(btn=>btn.onclick=e=>{

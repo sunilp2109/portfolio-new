@@ -201,8 +201,10 @@ footer div>img{width:44px;height:44px}
 
 .inmark{width:21px;height:21px;flex:none}
 .dark .inmark{filter:invert(1)}
+.dark .chip img{--soft:#d6d6d6}
 
-.chip .inmark{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent);padding:9px}
+.chip .inmark,.chip.instagram img{border-radius:0;background:radial-gradient(circle closest-side,var(--soft) 98%,transparent)}
+.chip .inmark{padding:9px}
 footer .inmark{width:18px;height:18px}
 .post{display:block;text-align:left;border-bottom:1px solid var(--edge);padding:10px 0;font-size:14px;color:var(--mid)}
 .post strong{display:block;color:var(--ink);font-weight:600;font-size:16px}

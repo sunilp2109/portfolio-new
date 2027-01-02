@@ -1,6 +1,15 @@
 const select=q=>document.querySelector(q);
 const projects = [
   {
+    "name": "Tawakkul Boutique",
+    "key": "shopping-bag",
+    "text": "I built an interactive storefront where shoppers choose from six velvet prayer mat colours and preview their name in gold lettering in English or Arabic.",
+    "url": "https://github.com/sunilp2109/Tawakkul-Boutique",
+    "demo": "https://tawakkulboutique.vercel.app/",
+    "image": "tawakkul-live.png",
+    "alt": "Tawakkul Boutique storefront featuring a maroon velvet prayer mat with gold Arabic lettering"
+  },
+  {
     "name": "AgentShield",
     "key": "shield-check",
     "text": "A firewall for AI agents. It checks tool requests before they run and decides whether to allow them, block them or ask a person for approval.",
@@ -38,15 +47,6 @@ const projects = [
     "text": "Our team built a Flutter and Firebase app for our college canteen. Staff can scan a QR order or select items, calculate totals and print receipts.",
     "image": "qr-canteen-billing.jpg",
     "alt": "Canteen billing app on a phone beside a portable receipt printer"
-  },
-  {
-    "name": "Tawakkul Boutique",
-    "key": "shopping-bag",
-    "text": "I built an interactive storefront where shoppers choose from six velvet prayer mat colours and preview their name in gold lettering in English or Arabic.",
-    "url": "https://github.com/sunilp2109/Tawakkul-Boutique",
-    "demo": "https://tawakkulboutique.vercel.app/",
-    "image": "tawakkul-live.png",
-    "alt": "Tawakkul Boutique storefront featuring a maroon velvet prayer mat with gold Arabic lettering"
   }
 ];
 const all = q => [...document.querySelectorAll(q)];

@@ -4,7 +4,7 @@ const projects = [
   ["SecureDrop","file-lock","Share a file without creating an account. The browser encrypts it before upload, and the recipient gets a temporary link by email.","https://github.com/sunilp2109/SecureDrop"],
   ["ThinkLitmus","chart-no-axes-combined","A prototype for private wealth planning that connects financial decisions with long-term life goals.","https://github.com/sunilp2109/ThinkLitmus","https://thinklitmus-demo.netlify.app/"],
   ["CampusERP","graduation-cap","I designed seven college dashboards in Figma. A shared design system keeps library, exam and academic workflows consistent across roles."],
-  ["QR Canteen","qr-code","Students scan a QR code to open the campus canteen menu, browse dishes and choose what to order on their phones."]
+  ["QR Canteen","qr-code","Our team built a Flutter and Firebase app for our college canteen. Staff can scan a QR order or select items, calculate totals and print receipts."]
 ];
 const all = q => [...document.querySelectorAll(q)];
 const root=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,14 +74,21 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.grid article,.b
 const hover=matchMedia('(hover:hover)').matches;
 projects.forEach(([name,key,text,url,demo],i)=>{
   const btn=document.createElement('button');
-  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp-cover.png':'qr-canteen-thumbnail.png');
+  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp-cover.png':'qr-canteen-billing.jpg');
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP academic management design with a laptop mockup and six academic feature icons' : name}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP academic management design with a laptop mockup and six academic feature icons' : name === 'QR Canteen' ? 'Canteen billing app on a phone beside a portable receipt printer' : name}">`;
+    if (key === 'qr-code') {
+      const link = box.querySelector('.project-links a');
+      link.href = 'https://www.linkedin.com/feed/update/urn:li:activity:7421897171916103681/';
+      link.textContent = 'Team post ↗';
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
     if(!still) box.firstChild.nextSibling.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360});
   };
   btn.onclick=choose;

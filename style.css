@@ -205,10 +205,13 @@ footer div>img{width:44px;height:44px}
 #reviews{text-align:center;border-block:1px solid var(--edge)}
 #reviews>p{max-width:590px;margin:0 auto 22px}
 .rating{display:inline-flex;align-items:center;gap:9px}
-#reviews .board{max-width:740px;grid-template-columns:1fr 1fr;gap:30px;margin:46px auto}
+#reviews .board{max-width:1072px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:46px auto}
 #reviews .board article:not(.in){transform-origin:center}
-#reviews .board:not(.in) article{transform:translateX(calc((.5 - var(--j))*90%)) scale(.85)}
-#reviews .board p{min-height:132px}
+#reviews .board:not(.in) article{transform:translateX(calc((1 - var(--j))*90%)) scale(.85)}
+#reviews .board article{display:flex;flex-direction:column}
+#reviews .board p{flex:1;min-height:132px}
+#reviews .stars{color:#b86b00;margin-left:6px;font-size:13px;letter-spacing:1px}
+.dark #reviews .stars{color:#ffbb54}
 @media(max-width:760px){
 #reviews .board{grid-template-columns:1fr}
 #reviews .board:not(.in) article{transform:translateY(20px)}

@@ -74,14 +74,14 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.board,#contact 
 const hover=matchMedia('(hover:hover)').matches;
 projects.forEach(([name,key,text,url,demo],i)=>{
   const btn=document.createElement('button');
-  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : url ? 'media/'+name+'.svg' : 'media/'+(name==='CampusERP'?'campuserp-cover.png':'qr-canteen-billing.jpg');
+  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : name === 'SecureDrop' ? 'media/securedrop.png' : 'media/'+(name==='CampusERP'?'campuserp-cover.png':'qr-canteen-billing.jpg');
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP academic management design with a laptop mockup and six academic feature icons' : name === 'QR Canteen' ? 'Canteen billing app on a phone beside a portable receipt printer' : name}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP academic management design with a laptop mockup and six academic feature icons' : name === 'QR Canteen' ? 'Canteen billing app on a phone beside a portable receipt printer' : name === 'SecureDrop' ? 'SecureDrop file-sharing page showing the send button and temporary access options' : name}">`;
     if (key === 'qr-code') {
       const link = box.querySelector('.project-links a');
       link.href = 'https://www.linkedin.com/feed/update/urn:li:activity:7421897171916103681/';

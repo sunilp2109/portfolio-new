@@ -1,10 +1,53 @@
 const select=q=>document.querySelector(q);
 const projects = [
-  ["AgentShield","shield-check","A firewall for AI agents. It checks tool requests before they run and decides whether to allow them, block them or ask a person for approval.","https://github.com/sunilp2109/AgentShield"],
-  ["SecureDrop","file-lock","Share a file without creating an account. The browser encrypts it before upload, and the recipient gets a temporary link by email.","https://github.com/sunilp2109/SecureDrop"],
-  ["ThinkLitmus","chart-no-axes-combined","A prototype for private wealth planning that connects financial decisions with long-term life goals.","https://github.com/sunilp2109/ThinkLitmus","https://thinklitmus-demo.netlify.app/"],
-  ["CampusERP","graduation-cap","I designed seven college dashboards in Figma. A shared design system keeps library, exam and academic workflows consistent across roles."],
-  ["QR Canteen","qr-code","Our team built a Flutter and Firebase app for our college canteen. Staff can scan a QR order or select items, calculate totals and print receipts."]
+  {
+    "name": "AgentShield",
+    "key": "shield-check",
+    "text": "A firewall for AI agents. It checks tool requests before they run and decides whether to allow them, block them or ask a person for approval.",
+    "url": "https://github.com/sunilp2109/AgentShield",
+    "image": "agentshield-dashboard.png",
+    "alt": "AgentShield dashboard showing protection status, threat metrics and recent security activity"
+  },
+  {
+    "name": "SecureDrop",
+    "key": "file-lock",
+    "text": "Share a file without creating an account. The browser encrypts it before upload, and the recipient gets a temporary link by email.",
+    "url": "https://github.com/sunilp2109/SecureDrop",
+    "image": "securedrop.png",
+    "alt": "SecureDrop file-sharing page showing the send button and temporary access options"
+  },
+  {
+    "name": "ThinkLitmus",
+    "key": "chart-no-axes-combined",
+    "text": "A prototype for private wealth planning that connects financial decisions with long-term life goals.",
+    "url": "https://github.com/sunilp2109/ThinkLitmus",
+    "demo": "https://thinklitmus-demo.netlify.app/",
+    "image": "thinklitmus-live.png",
+    "alt": "Think Litmus demo showing the financial goal planner and manager meetings"
+  },
+  {
+    "name": "CampusERP",
+    "key": "graduation-cap",
+    "text": "I designed seven college dashboards in Figma. A shared design system keeps library, exam and academic workflows consistent across roles.",
+    "image": "campuserp-cover.png",
+    "alt": "CampusERP academic management design with a laptop mockup and six academic feature icons"
+  },
+  {
+    "name": "QR Canteen",
+    "key": "qr-code",
+    "text": "Our team built a Flutter and Firebase app for our college canteen. Staff can scan a QR order or select items, calculate totals and print receipts.",
+    "image": "qr-canteen-billing.jpg",
+    "alt": "Canteen billing app on a phone beside a portable receipt printer"
+  },
+  {
+    "name": "Tawakkul Boutique",
+    "key": "shopping-bag",
+    "text": "I built an interactive storefront where shoppers choose from six velvet prayer mat colours and preview their name in gold lettering in English or Arabic.",
+    "url": "https://github.com/sunilp2109/Tawakkul-Boutique",
+    "demo": "https://tawakkulboutique.vercel.app/",
+    "image": "tawakkul-live.png",
+    "alt": "Tawakkul Boutique storefront featuring a maroon velvet prayer mat with gold Arabic lettering"
+  }
 ];
 const all = q => [...document.querySelectorAll(q)];
 const root=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,16 +115,16 @@ all('#about>*,section small,h2,.row,#tabs,#project,.folders>div,.board,#contact 
   reveal.observe(el);
 });
 const hover=matchMedia('(hover:hover)').matches;
-projects.forEach(([name,key,text,url,demo],i)=>{
+projects.forEach(({name,key,text,url,demo,image,alt},i)=>{
   const btn=document.createElement('button');
-  const img = name === 'ThinkLitmus' ? 'media/thinklitmus-live.png' : name === 'AgentShield' ? 'media/agentshield-dashboard.png' : name === 'SecureDrop' ? 'media/securedrop.png' : 'media/'+(name==='CampusERP'?'campuserp-cover.png':'qr-canteen-billing.jpg');
+  const img = 'media/'+image;
   btn.innerHTML=`<img src="media/${key}.svg" alt=""><span>${name}</span>`;
   btn.setAttribute('aria-label',name);
   const choose=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${name === 'AgentShield' ? 'AgentShield dashboard showing protection status, threat metrics and recent security activity' : name === 'ThinkLitmus' ? 'Think Litmus demo showing the financial goal planner and manager meetings' : name === 'CampusERP' ? 'CampusERP academic management design with a laptop mockup and six academic feature icons' : name === 'QR Canteen' ? 'Canteen billing app on a phone beside a portable receipt printer' : name === 'SecureDrop' ? 'SecureDrop file-sharing page showing the send button and temporary access options' : name}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img src="${img}" alt="${alt}">`;
     if (key === 'qr-code') {
       const link = box.querySelector('.project-links a');
       link.href = 'https://www.linkedin.com/feed/update/urn:li:activity:7421897171916103681/';

@@ -231,3 +231,17 @@ footer .headshot{width:62px;height:62px;border-radius:12px}
 @media(max-width:830px){#tabs button{padding-inline:8px}}
 @media(max-width:380px){#tabs button{padding-inline:2px}#tabs button[aria-pressed=true]{padding-inline:5px;gap:4px;font-size:13px}}
 #project .project-links{display:flex;flex-direction:column;gap:8px;margin-left:auto}#project .project-links a{margin:0}@media(max-width:760px){#project .project-links{flex-direction:row;gap:20px}}
+
+@media(min-width:761px) and (max-width:1050px){
+  #tabs{max-width:100%;flex-wrap:wrap;justify-content:center;border-radius:26px}
+  #tabs button{padding-inline:10px}
+}
+@media(max-width:760px){
+  #tabs button[aria-pressed=true]{flex:0 1 auto}
+  #tabs button[aria-pressed=false]{min-width:28px}
+  #tabs button span{white-space:nowrap}
+}
+@media(max-width:380px){
+  #tabs button[aria-pressed=true] img{display:none}
+  #tabs button[aria-pressed=true]{padding-inline:7px;font-size:12px}
+}

@@ -252,3 +252,18 @@ footer .headshot{width:62px;height:62px;border-radius:12px}
   #tabs button[aria-pressed=true] img{display:none}
   #tabs button[aria-pressed=true]{padding-inline:7px;font-size:12px}
 }
+
+/* Keep external links monochrome even on mobile emoji keyboards. */
+.outbound::after, .rating::after {
+  content: "";
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  vertical-align: -.06em;
+  background: currentColor;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M6 5h13v13' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+.outbound::after { margin-left: .2em; }
+.rating::after { flex-shrink: 0; }

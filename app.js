@@ -126,11 +126,12 @@ projects.forEach(({name,key,text,url,demo,image,widths,alt},i)=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     all('#tabs button').forEach(tab=>tab.setAttribute('aria-pressed',tab===btn));
     const box=select('#project');
-    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img loading="lazy" decoding="async" ${responsive} src="${img}" alt="${alt}">`;
+    box.innerHTML=`<div><h3>${name}</h3><p>${text}</p><div class="project-links">${demo ? `<a class="outbound" href="${demo}" target="_blank" rel="noopener">Live demo</a>` : ""}<a href="${url||'mailto:sunilp21092005@gmail.com?subject='+encodeURIComponent(name)}">${url?'GitHub':'Ask me'} →</a></div></div><img loading="lazy" decoding="async" ${responsive} src="${img}" alt="${alt}">`;
     if (key === 'qr-code') {
       const link = box.querySelector('.project-links a');
       link.href = 'https://www.linkedin.com/feed/update/urn:li:activity:7421897171916103681/';
-      link.textContent = 'Team post ↗';
+      link.textContent = 'Team post';
+      link.classList.add('outbound');
       link.target = '_blank';
       link.rel = 'noopener';
     }

@@ -52,11 +52,11 @@ section:not(#home){padding:72px 0}
 #home>i:nth-of-type(2){left:auto;right:0;rotate:180deg}
 #home>i:last-of-type{inset:auto 0 0;width:auto;height:34%;background:linear-gradient(0deg,var(--bg) 35%,transparent);mask:linear-gradient(0deg,black 45%,transparent)}
 .intro{position:relative;text-align:center;margin-top:18vh;padding:0 24px}
-h1{margin:0;font:400 72px/74px Display;letter-spacing:-.02em}
+h1{margin:0;font:400 min(4.9vw,68px)/1.06 Display;letter-spacing:-.02em}
 h1 span{display:inline-block;transition:.4s var(--ease)}
 @media(hover:hover){h1 span{color:#949494}h1 span:hover{transform:translateY(-3px);color:var(--ink)}}
 p,small,.chip,footer{color:var(--mid)}
-.intro p{margin:16px auto 28px;max-width:24em}
+.intro p{margin:16px auto 28px;max-width:32em;text-wrap:balance}
 small{font-size:14px}
 h2,h3{margin:0;font-weight:500;letter-spacing:-.03em}
 h2{font-size:42px;line-height:1.2;margin:8px 0 20px}
@@ -153,8 +153,8 @@ nav a{padding:0 11px}
 .phone button{background:var(--soft);border-radius:50%;width:44px;height:44px}
 #home{height:auto;min-height:0;padding:clamp(210px,34svh,300px) 0 16px}
 .intro{margin:0;padding:0 10px}
-.intro p{max-width:15em}
-h1{font-size:min(10.6vw,60px);line-height:1.06}
+.intro p{max-width:min(90%,28em)}
+h1{font-size:min(9.7vw,48px);text-wrap:balance;line-height:1.06}
 .orbit{mask:linear-gradient(black calc(100% - 110px),transparent)}
 .orbit>div{width:96px}
 .stat{padding:8px;font-size:10px;line-height:12px}
